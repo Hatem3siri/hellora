@@ -421,7 +421,8 @@
       const btn = $('submit');
       btn.disabled = true; btn.textContent = 'جارٍ التسجيل…';
       try {
-        await save({ first_name: first, last_name: last, phone, source: 'landing' });
+        const src = (new URLSearchParams(location.search).get('src') || 'landing').replace(/[^a-z0-9_-]/gi, '').slice(0, 30) || 'landing';
+        await save({ first_name: first, last_name: last, phone, source: src });
         form.hidden = true;
         $('done-name').textContent = '، ' + first;
         $('done').hidden = false;
